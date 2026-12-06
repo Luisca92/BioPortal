@@ -48,7 +48,9 @@
   document.title = "BioPortal | " + t.title;
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t[el.dataset.i18n]; });
   $("home").href = lang === "es" ? "../index.html" : "../index_en.html";
-  $("contact").href = $("home").getAttribute("href") + "#contact";
+  $("contact").href = lang === "es" ? "../contacto.html" : "../contact_en.html";
+  $("workshop-back").href = lang === "es" ? "../taller.html#certificados" : "../workshop_en.html#certificados";
+  $("workshop-back").textContent = lang === "es" ? "‹ Volver al taller" : "‹ Back to workshop";
   $("verification-code").placeholder = lang === "es" ? "Código o enlace del QR" : "QR code or link";
   $("lang-" + lang).setAttribute("aria-current", "page");
   const tokenPattern = /^[a-f0-9]{32}$/;
@@ -217,6 +219,26 @@
     } catch {
       if (request === currentRequest) showNotice(t.unavailable, "error");
     }
+  }
+  if (location.protocol === "file:") {
+    $("local-file-warning").hidden = false;
+    $("local-file-message").textContent = lang === "es"
+      ? "Estás abriendo un archivo local. Para consultar el registro de certificados, utiliza el sitio en línea o un servidor local HTTP."
+      : "You are opening a local file. To check the certificate registry, use the live website or a local HTTP server.";
+    const liveURL = new URL("https://bio-portal.netlify.app/certificates/");
+    liveURL.search = location.search;
+    $("local-file-link").href = liveURL.href;
+    $("local-file-link").textContent = lang === "es" ? "Abrir verificación en línea" : "Open online verification";
+    $("verify-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const code = normalize($("verification-code").value);
+      if (code) liveURL.searchParams.set("code", code);
+      location.href = liveURL.href;
+    });
+    $("lang-es").href = "?lang=es" + (params.has("code") ? "&code=" + encodeURIComponent(params.get("code")) : "");
+    $("lang-en").href = "?lang=en" + (params.has("code") ? "&code=" + encodeURIComponent(params.get("code")) : "");
+    if (params.has("code")) $("verification-code").value = params.get("code") || "";
+    return;
   }
   $("verify-form").addEventListener("submit", event => {
     event.preventDefault();

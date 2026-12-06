@@ -1,545 +1,69 @@
 <!doctype html>
-<!--
-  Sitio web de BioPortal
-  Sitio original basado en Astral de HTML5 UP
-  html5up.net | @ajlkn
-  Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
+<!-- BioPortal. Original site based on Astral by HTML5 UP (html5up.net), CCA 3.0. -->
 <html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="BioPortal ofrece bioestadística en R, apoyo en escritura y publicación científica, talleres y herramientas digitales para investigadores y biólogos."
-    />
-    <meta name="theme-color" content="#374049" />
-    <title>
-      BioPortal | Apoyo científico, formación y herramientas digitales
-    </title>
-
-    <link rel="icon" href="images/Favicon Original.ico" type="image/x-icon" />
-    <link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="assets/css/main.css" />
-  </head>
-  <body class="is-preload">
-    <a class="skip-link" href="#main-content">Ir al contenido</a>
-
-    <header class="site-header" id="top">
-      <div class="header-inner">
-        <a class="brand" href="#home" aria-label="Inicio de BioPortal">
-          <img
-            src="images/Transparent Logo.png"
-            alt="Logo de BioPortal"
-            class="brand-logo"
-          />
-          <span class="brand-name">BioPortal</span>
-        </a>
-
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="site-nav"
-          aria-label="Abrir navegación"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-
-        <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
-          <a href="#services">Servicios</a>
-          <a href="#work">Trabajo</a>
-          <a href="#workshops">Talleres</a>
-          <a href="#bioindex">BioIndex</a>
-          <a href="#contact">Contacto</a>
-        </nav>
-
-        <div class="language-switcher" aria-label="Selector de idioma">
-          <a href="index_en.html">EN</a> | <a href="index.html">ES</a>
-        </div>
-      </div>
-    </header>
-
-    <main id="main-content">
-      <section class="hero section" id="home">
-        <div class="shell hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow">
-              Apoyo científico · Formación · Herramientas digitales
-            </p>
-            <h1>
-              Ayudo a científicos a convertir ideas en investigaciones más
-              sólidas.
-            </h1>
-            <p class="hero-lead">
-              BioPortal reúne apoyo bioestadístico, orientación en escritura y
-              publicación científica, talleres y herramientas digitales
-              diseñadas para investigadores y biólogos.
-            </p>
-
-            <div class="hero-actions">
-              <a class="button button-primary" href="#services"
-                >Explorar servicios</a
-              >
-              <a class="button button-secondary" href="#contact">Escríbeme</a>
-            </div>
-
-            <div class="hero-tags" aria-label="Áreas de trabajo de BioPortal">
-              <span
-                ><i class="fas fa-chart-line" aria-hidden="true"></i> R y
-                bioestadística</span
-              >
-              <span
-                ><i class="fas fa-pen-nib" aria-hidden="true"></i> Escritura
-                científica</span
-              >
-              <span
-                ><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>
-                Formación</span
-              >
-            </div>
-          </div>
-
-          <div class="hero-visual">
-            <div class="portrait-card">
-              <img
-                src="images/Profile Photo Science.png"
-                alt="Luis Carlos Beltrán trabajando en ciencia"
-              />
-              <div class="portrait-caption">
-                <strong>Luis Carlos Beltrán, PhD</strong>
-                <span>Investigador · Consultor científico · Docente</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section-soft" id="services">
-        <div class="shell">
-          <div class="section-heading">
-            <p class="eyebrow">Qué hace BioPortal</p>
-            <h2>Apoyo adaptado a la forma en que trabajas.</h2>
-            <p>
-              Cada proyecto requiere un nivel distinto de apoyo. BioPortal puede
-              ofrecer un entregable completo, resolver problemas puntuales o
-              acompañarte de manera personalizada para que comprendas y domines
-              el trabajo.
-            </p>
-          </div>
-
-          <div class="service-grid">
-            <article class="service-card">
-              <div class="service-icon">
-                <i class="fas fa-chart-line" aria-hidden="true"></i>
-              </div>
-              <h3>Bioestadística en R</h3>
-              <p>
-                Apoyo personalizado en programación en R y bioestadística, desde
-                análisis específicos y depuración hasta flujos completos y
-                reproducibles con código claramente anotado e interpretación.
-              </p>
-              <ul class="feature-list">
-                <li>Análisis estadístico y selección de modelos</li>
-                <li>Programación y depuración en R</li>
-                <li>Figuras y tablas listas para publicación</li>
-                <li>Informes reproducibles</li>
-              </ul>
-            </article>
-
-            <article class="service-card">
-              <div class="service-icon">
-                <i class="fas fa-pen-nib" aria-hidden="true"></i>
-              </div>
-              <h3>Escritura y publicación científica</h3>
-              <p>
-                Apoyo individual para fortalecer la escritura científica,
-                organizar manuscritos, refinar envíos y navegar el proceso
-                editorial con mayor claridad.
-              </p>
-              <ul class="feature-list">
-                <li>Estructura y edición de manuscritos</li>
-                <li>Asesoría personalizada en escritura</li>
-                <li>Preparación de documentos para revista</li>
-                <li>Respuesta a revisores</li>
-              </ul>
-            </article>
-
-            <article class="service-card">
-              <div class="service-icon">
-                <i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>
-              </div>
-              <h3>Talleres y formación</h3>
-              <p>
-                Formación práctica en escritura científica y publicación,
-                diseñada para que los investigadores desarrollen habilidades que
-                puedan aplicar directamente a su propio trabajo.
-              </p>
-              <ul class="feature-list">
-                <li>Escritura y publicación científica</li>
-                <li>Aprendizaje individual y grupal</li>
-                <li>Ejemplos científicos reales</li>
-                <li>Español e inglés</li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="work">
-        <div class="shell">
-          <div class="section-heading split-heading">
-            <div>
-              <p class="eyebrow">Trabajo seleccionado</p>
-              <h2>Apoyo científico que llega a publicación.</h2>
-            </div>
-            <p>
-              Algunos ejemplos de estudios que he apoyado mediante análisis
-              estadístico, escritura científica o colaboración enfocada en
-              publicación.
-            </p>
-          </div>
-
-          <div class="publication-grid">
-            <button
-              class="publication-card"
-              type="button"
-              data-ack="images/Agronomy_Acknowledgements.png"
-              aria-label="Abrir agradecimientos de la publicación en Agronomy"
-            >
-              <img
-                src="images/Agronomy_Title.png"
-                alt="Título de publicación en Agronomy"
-              />
-              <span>Ver agradecimiento</span>
-            </button>
-
-            <button
-              class="publication-card"
-              type="button"
-              data-ack="images/Horticulturae_Acknowledgements.png"
-              aria-label="Abrir agradecimientos de la publicación en Horticulturae"
-            >
-              <img
-                src="images/Horticulturae_Title.png"
-                alt="Título de publicación en Horticulturae"
-              />
-              <span>Ver agradecimiento</span>
-            </button>
-
-            <button
-              class="publication-card"
-              type="button"
-              data-ack="images/BirdConservationInternational_Acknowledgements.png"
-              aria-label="Abrir agradecimientos de la publicación en Bird Conservation International"
-            >
-              <img
-                src="images/BirdConservationInternational_Title.png"
-                alt="Título de publicación en Bird Conservation International"
-              />
-              <span>Ver agradecimiento</span>
-            </button>
-
-            <button
-              class="publication-card"
-              type="button"
-              data-ack="images/Biology_Acknowledgements.png"
-              aria-label="Abrir agradecimientos de la publicación en Biology"
-            >
-              <img
-                src="images/Biology_Title.png"
-                alt="Título de publicación en Biology"
-              />
-              <span>Ver agradecimiento</span>
-            </button>
-          </div>
-
-          <div class="subsection-heading">
-            <p class="eyebrow">Comentarios de clientes</p>
-            <h3>Testimonios</h3>
-          </div>
-
-          <div class="testimonial-grid">
-            <img
-              src="images/Testimonial Alex Pergams.png"
-              alt="Testimonio de Alex Pergams"
-              loading="lazy"
-            />
-            <img
-              src="images/Testimonials Campbell.png"
-              alt="Testimonio de Campbell"
-              loading="lazy"
-            />
-            <img
-              src="images/Testimonials Katie.png"
-              alt="Testimonio de Katie"
-              loading="lazy"
-            />
-            <img
-              src="images/Testimonials Jennifer.png"
-              alt="Testimonio de Jennifer"
-              loading="lazy"
-            />
-            <img
-              src="images/Testimonials Maha.png"
-              alt="Testimonio de Maha"
-              loading="lazy"
-            />
-            <img
-              src="images/Testimonials Francis.png"
-              alt="Testimonio de Francis"
-              loading="lazy"
-            />
-            <img
-              src="images/Testimonials Maria Fernanda.png"
-              alt="Testimonio de Maria Fernanda"
-              loading="lazy"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section class="section section-dark" id="workshops">
-        <div class="shell workshop-grid">
-          <div class="workshop-copy">
-            <p class="eyebrow eyebrow-light">
-              Taller de Escritura y Publicación Científica
-            </p>
-            <h2>Aprende el proceso trabajando sobre él.</h2>
-            <p>
-              La formación de BioPortal en escritura científica se enfoca en las
-              decisiones que toman los investigadores al convertir un estudio en
-              un manuscrito claro y publicable. Las sesiones combinan
-              explicación, ejemplos reales y ejercicios prácticos.
-            </p>
-            <p>
-              El taller se ha impartido en espacios académicos como el Instituto
-              Humboldt y la Pontificia Universidad Javeriana. BioPortal también
-              está desarrollando nuevos formatos de formación para
-              investigadores que buscan práctica guiada y retroalimentación
-              directa.
-            </p>
-            <a class="button button-light" href="#contact"
-              >Pregunta por la próxima cohorte</a
-            >
-          </div>
-
-          <div class="workshop-media workshop-carousel">
-            <button
-              class="workshop-carousel-button prev"
-              type="button"
-              aria-label="Imagen anterior"
-            >
-              <i class="fas fa-chevron-left" aria-hidden="true"></i>
-            </button>
-
-            <div class="workshop-carousel-track">
-              <img
-                src="images/Ad Taller Virtual/1.png"
-                alt="Anuncio del Taller de Escritura y Publicación Científica, página 1"
-              />
-              <img
-                src="images/Ad Taller Virtual/2.png"
-                alt="Anuncio del Taller de Escritura y Publicación Científica, página 2"
-              />
-              <img
-                src="images/Ad Taller Virtual/3.png"
-                alt="Anuncio del Taller de Escritura y Publicación Científica, página 3"
-              />
-            </div>
-
-            <button
-              class="workshop-carousel-button next"
-              type="button"
-              aria-label="Imagen siguiente"
-            >
-              <i class="fas fa-chevron-right" aria-hidden="true"></i>
-            </button>
-
-            <div
-              class="workshop-carousel-dots"
-              aria-label="Páginas del anuncio"
-            >
-              <button
-                type="button"
-                class="active"
-                aria-label="Ir a la página 1"
-              ></button>
-              <button type="button" aria-label="Ir a la página 2"></button>
-              <button type="button" aria-label="Ir a la página 3"></button>
-            </div>
-          </div>
-        </div>
-
-        <div class="shell reviews-wrap">
-          <div class="subsection-heading light-heading">
-            <p class="eyebrow eyebrow-light">Reseñas anónimas del taller</p>
-            <h3>Lo que han dicho los participantes</h3>
-          </div>
-
-          <div class="review-grid">
-            <blockquote class="review-card">
-              <p>
-                “Excelente domino del tiempo, instrucciones con muchos ejemplos
-                reales, buena pedagogía, muy buena disposición y energía a la
-                hora de enfrentar cada sesión. Es notoria la experiencia en
-                investigación y publicación de artículos.”
-              </p>
-            </blockquote>
-            <blockquote class="review-card">
-              <p>
-                “En general, Luis Carlos hizo un excelente trabajo pedagógico y
-                profesional. Cuando no podía responder una pregunta, lo
-                reconocía sin problemas y procuraba dar una perspectiva que
-                orientara las inquietudes.”
-              </p>
-            </blockquote>
-            <blockquote class="review-card">
-              <p>
-                “Las sesiones venían acompañadas de material pertinente,
-                organizado y claro. También se incorporaron actividades
-                pedagógicas coherentes que permitieron comprender los
-                contenidos.”
-              </p>
-            </blockquote>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="bioindex">
-        <div class="shell">
-          <div class="bioindex-card">
-            <div class="bioindex-visual">
-              <img
-                src="images/BioIndex Intro.png"
-                alt="Introducción a BioIndex"
-              />
-            </div>
-
-            <div class="bioindex-copy">
-              <p class="eyebrow">Un proyecto de BioPortal</p>
-              <h2>BioIndex</h2>
-              <p>
-                Una plataforma digital para construir una colección personal de
-                biodiversidad organizada por especies y taxonomía, explorar el
-                árbol de la vida a través de tus observaciones y conectar con
-                otros amantes de la naturaleza.
-              </p>
-
-              <a
-                class="button button-primary"
-                href="https://bioindex.app"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Visitar BioIndex
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section-soft" id="contact">
-        <div class="shell contact-grid">
-          <div class="contact-copy">
-            <p class="eyebrow">Contacto</p>
-            <h2>Cuéntame en qué estás trabajando.</h2>
-            <p>
-              Si buscas apoyo estadístico, orientación en escritura científica,
-              formación o quieres conversar sobre otro proyecto, envía un
-              mensaje y describe brevemente lo que necesitas.
-            </p>
-
-            <div class="contact-links">
-              <a
-                href="https://www.instagram.com/bio_portal/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i class="fab fa-instagram" aria-hidden="true"></i>
-                <span>@bio_portal</span>
-              </a>
-            </div>
-          </div>
-
-          <form
-            class="contact-form"
-            action="https://formspree.io/f/xpzelabq"
-            method="POST"
-            novalidate
-          >
-            <div class="form-row">
-              <label>
-                <span>Nombre</span>
-                <input type="text" name="name" autocomplete="name" required />
-              </label>
-              <label>
-                <span>Correo electrónico</span>
-                <input
-                  type="email"
-                  name="_replyto"
-                  autocomplete="email"
-                  required
-                />
-              </label>
-            </div>
-
-            <label>
-              <span>Asunto</span>
-              <input type="text" name="subject" />
-            </label>
-
-            <label>
-              <span>Mensaje</span>
-              <textarea name="message" rows="6" required></textarea>
-            </label>
-
-            <div class="form-actions">
-              <button class="button button-primary" type="submit">
-                Enviar mensaje
-              </button>
-              <p class="form-status" role="status" aria-live="polite"></p>
-            </div>
-          </form>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="shell footer-inner">
-        <div>
-          <strong>BioPortal</strong>
-          <span>Apoyo científico, formación y herramientas digitales</span>
-        </div>
-        <div class="footer-meta">
-          <a href="certificates/?lang=es">Verificar certificado</a>
-          <span>&copy; <span id="year"></span> Luis Carlos Beltrán, PhD</span>
-        </div>
-      </div>
-    </footer>
-
-    <div
-      class="modal"
-      id="ack-modal"
-      aria-hidden="true"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Agradecimiento de publicación"
-    >
-      <button
-        class="modal-close"
-        type="button"
-        aria-label="Cerrar agradecimiento"
-      >
-        &times;
-      </button>
-      <div class="modal-content">
-        <img id="ack-image" src="" alt="Agradecimiento de publicación" />
-      </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BioPortal es una empresa de servicios científicos, formación y desarrollo de herramientas digitales para investigadores y biólogos.">
+  <meta name="theme-color" content="#374049">
+  <title>BioPortal | Apoyo científico, formación y tecnología</title>
+  <link rel="icon" href="assets/images/bioportal-favicon.png" type="image/png">
+  <link rel="stylesheet" href="assets/css/fontawesome-all.min.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/business.css">
+</head>
+<body class="business-site is-preload" data-page="home">
+  <a class="skip-link" href="#main-content">Ir al contenido</a>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Inicio de BioPortal">
+        <img src="certificates/template/logo.png" alt="BioPortal Science &amp; Education" width="475" height="148" class="brand-logo">
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir navegación"><span></span><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+          <a href="index.html" class="active" aria-current="page">Inicio</a>
+          <a href="servicios.html">Servicios</a>
+          <a href="taller.html">Taller</a>
+          <a href="bioindex.html">BioIndex</a>
+          <a href="bioportal.html">Acerca de</a>
+          <a href="contacto.html">Contacto</a>
+      </nav>
+      <div class="language-switcher" aria-label="Selector de idioma"><a href="index_en.html" lang="en">EN</a> | <a href="index.html" lang="es" class="active" aria-current="page">ES</a></div>
     </div>
+  </header>
+  <main id="main-content">
+    <section class="company-hero" id="home"><div class="shell company-hero-grid">
+      <div class="company-copy"><p class="eyebrow"><span class="status-dot"></span> BioPortal · Science &amp; Education</p>
+      <h1>Conectamos <em>ciencia, formación y tecnología.</em></h1>
+      <p class="intro-lead">BioPortal es una empresa de servicios científicos, formación y desarrollo de herramientas digitales para investigadores y biólogos.</p>
+      <p class="hero-detail">Integramos bioestadística en R, apoyo en escritura y publicación científica y formación especializada para transformar preguntas de investigación en resultados claros y reproducibles.</p>
+      <div class="business-actions"><a class="button button-primary" href="servicios.html">Explorar servicios</a><a class="button button-secondary" href="contacto.html">Contactar a BioPortal</a></div></div>
+      <aside class="hero-director" aria-label="Fundador y director">
+        <figure><img src="images/FotoProfesional.png" alt="Luis Carlos Beltrán Lacouture" width="800" height="1036"></figure>
+        <div class="hero-director-caption"><p class="eyebrow">Fundador y director</p><h2>Luis Carlos Beltrán Lacouture, PhD</h2><p>Biólogo · PhD en Ciencias Biológicas</p><a class="business-link" href="bioportal.html#director">Conoce al director <span aria-hidden="true">↗</span></a></div>
+      </aside>
+    </div></section>
+    <section class="section business-offerings" id="areas"><div class="shell">
+      <div class="section-heading"><p class="eyebrow">Áreas de trabajo</p><h2>Soluciones para el trabajo científico</h2><p>Desde la planificación del análisis hasta la comunicación de resultados y el desarrollo de habilidades.</p></div>
+      <div class="path-grid">
+      <article class="path-card"><div class="path-top"><span class="service-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></span><span class="path-number">01</span></div><h3>Bioestadística en R</h3><p>Análisis, programación, visualización e informes reproducibles.</p><a class="business-link" href="servicios.html#bioestadistica">Conocer el servicio <span aria-hidden="true">↗</span></a></article>
+      <article class="path-card"><div class="path-top"><span class="service-icon"><i class="fas fa-pen-nib" aria-hidden="true"></i></span><span class="path-number">02</span></div><h3>Escritura y publicación científica</h3><p>Apoyo en manuscritos, preparación para revistas y respuesta a revisores.</p><a class="business-link" href="servicios.html#escritura">Conocer el servicio <span aria-hidden="true">↗</span></a></article>
+      <article class="path-card"><div class="path-top"><span class="service-icon"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i></span><span class="path-number">03</span></div><h3>Taller de escritura científica</h3><p>Formación práctica desde la organización de ideas hasta la publicación.</p><a class="business-link" href="taller.html">Conocer el taller <span aria-hidden="true">↗</span></a></article>
+      <article class="path-card"><div class="path-top"><span class="service-icon"><i class="fas fa-leaf" aria-hidden="true"></i></span><span class="path-number">04</span></div><h3>BioIndex</h3><p>Una herramienta digital para explorar, registrar y organizar la biodiversidad.</p><a class="business-link" href="bioindex.html">Conocer BioIndex <span aria-hidden="true">↗</span></a></article>
+      </div>
+    </div></section>
+    <section class="business-band"><div class="shell band-inner"><div><h2>¿En qué podemos apoyarte?</h2><p>Cuéntanos qué necesita tu proyecto y definiremos el alcance del apoyo.</p></div><a class="button button-light" href="contacto.html">Conversemos</a></div></section>
 
-    <script src="assets/js/main.js"></script>
-  </body>
+  </main>
+  <footer class="site-footer business-footer compact-footer">
+    <div class="shell compact-footer-inner">
+      <div class="compact-footer-brand"><strong>BioPortal</strong><span>Servicios científicos · Formación · Tecnología</span></div>
+      <nav class="compact-footer-links" aria-label="Accesos rápidos"><a href="https://taller-escritura-cientifica.web.app/" target="_blank" rel="noopener noreferrer">Plataforma del taller</a><a href="certificates/index.html?lang=es">Verificar certificado</a><a href="https://bioindex.app" target="_blank" rel="noopener noreferrer">BioIndex</a><a href="https://www.instagram.com/bio_portal/" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
+      <p class="compact-footer-copy">&copy; <span id="year"></span> BioPortal · Luis Carlos Beltrán, PhD</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/legacy-links.js"></script>
+</body>
 </html>

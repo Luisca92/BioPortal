@@ -221,8 +221,8 @@
         contactForm.reset();
         formStatus.classList.add("success");
         formStatus.textContent = spanish
-          ? "Mensaje enviado. Te responderé tan pronto como sea posible."
-          : "Message sent. I will get back to you as soon as possible.";
+          ? "Mensaje enviado. Te responderemos tan pronto como sea posible."
+          : "Message sent. We will get back to you as soon as possible.";
       } catch (error) {
         formStatus.classList.add("error");
         formStatus.textContent = spanish

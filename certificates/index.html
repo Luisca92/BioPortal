@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <title>BioPortal | Verificación de certificados</title>
-  <link rel="icon" href="../images/Favicon Original.ico">
+  <link rel="icon" href="../assets/images/bioportal-favicon.png" type="image/png">
   <link rel="stylesheet" href="../assets/css/main.css">
   <link rel="stylesheet" href="../assets/css/certificates.css">
   <script src="../assets/js/certificates.js" defer></script>
@@ -17,8 +17,7 @@
   <header class="verification-header">
     <div class="shell verification-header-inner">
       <a class="verification-brand" id="home" href="../index.html" aria-label="BioPortal">
-        <span>Bio<span>Portal</span></span>
-        <small>SCIENCE &amp; EDUCATION</small>
+        <img src="template/logo.png" alt="BioPortal Science &amp; Education" width="475" height="148">
       </a>
       <nav class="verification-languages" aria-label="Language">
         <a id="lang-es" href="?lang=es" lang="es">ES</a>
@@ -28,9 +27,14 @@
   </header>
   <main class="shell verification-main" id="main-content">
     <div class="verification-intro">
+      <a class="verification-workshop-back" id="workshop-back" href="../taller.html#certificados">‹ Volver al taller</a>
       <p class="eyebrow" data-i18n="eyebrow">Registro de formación · BioPortal</p>
       <h1 data-i18n="heading">Verificación de certificados</h1>
       <p data-i18n="intro">Consulta la autenticidad de un certificado emitido por BioPortal mediante su código de verificación o el enlace de su código QR.</p>
+    </div>
+    <div id="local-file-warning" class="verification-notice" role="status" hidden>
+      <p id="local-file-message"></p>
+      <a id="local-file-link" class="button button-primary" href="https://bio-portal.netlify.app/certificates/">Abrir verificación en línea</a>
     </div>
     <section class="verification-card" aria-labelledby="lookup-title">
       <h2 id="lookup-title" data-i18n="lookup">Consultar certificado</h2>
@@ -73,7 +77,7 @@
       </article>
       <noscript>Activa JavaScript para verificar certificados. / Enable JavaScript to verify certificates.</noscript>
     </section>
-    <p class="verification-help"><span data-i18n="help">¿Necesitas ayuda?</span> <a id="contact" href="../index.html#contact" data-i18n="contact">Contactar a BioPortal</a></p>
+    <p class="verification-help"><span data-i18n="help">¿Necesitas ayuda?</span> <a id="contact" href="../contacto.html" data-i18n="contact">Contactar a BioPortal</a></p>
   </main>
   <footer class="verification-footer"><div class="shell">BioPortal · <span data-i18n="footer">Registro de certificados</span></div></footer>
 </body>
