@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>BioPortal | Administración de certificados</title><link rel="stylesheet" href="admin.css"></head>
+<body><main>
+<header><a href="../../index.html">‹ BioPortal</a><p class="eyebrow">REGISTRO DE FORMACIÓN</p><h1>Administración de certificados</h1><p>Emite, modifica y descarga certificados verificables.</p></header>
+<p id="message" role="status" aria-live="polite"></p>
+<section id="login"><h2>Acceso administrativo</h2><form id="loginForm"><label>Correo electrónico<input type="email" id="email" required autocomplete="username"></label><label>Contraseña<input type="password" id="password" required autocomplete="current-password"></label><button>Iniciar sesión</button></form></section>
+<section id="dashboard" hidden>
+<div class="toolbar"><span id="account"></span><button id="logout" class="secondary">Cerrar sesión</button></div>
+<section id="migration"><h2>Configuración inicial del registro</h2><p>Selecciona todos los archivos JSON generados anteriormente (si solo hay una prueba, selecciona también esa). Se conservarán sus números y enlaces. Si no existen registros previos, deja la selección vacía.</p><input id="legacy" type="file" accept=".json,application/json" multiple><label class="check"><input id="confirmed" type="checkbox"> Confirmo que he incluido todos los registros existentes y dejaré de usar el generador anterior.</label><button id="import">Inicializar registro</button></section>
+<div id="workspace" hidden>
+<div class="columns"><section><h2 id="formHeading">Nuevo certificado</h2><form id="certificateForm">
+<label>Número de certificado<input id="number" readonly></label><label>Nombre completo<input id="recipient" required maxlength="160"></label><label>Documento de identidad (privado)<input id="identity" required maxlength="50"></label><label>Programa<textarea id="program" required maxlength="220" rows="2">Taller de Escritura y Publicación Científica</textarea></label><div class="two"><label>Fecha de expedición<input id="date" type="date" required></label><label>Intensidad horaria<input id="hours" type="number" min="0.01" max="10000" step="any" required></label></div><label class="check"><input id="consent" type="checkbox" required> Autorización para publicar el nombre y los datos formativos de este certificado.</label>
+<div class="toolbar"><button id="save">Emitir y descargar PDF</button><button type="button" id="newCertificate" class="secondary">Nuevo</button></div></form><p class="hint">El número se asigna de forma definitiva al guardar. No se publica el documento de identidad.</p></section>
+<section><h2>Registro de certificados</h2><input id="search" placeholder="Buscar por nombre o número" aria-label="Buscar certificados"><div id="records"></div></section></div></div></section>
+</main><script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script><script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script><script type="module" src="admin.js"></script></body></html>

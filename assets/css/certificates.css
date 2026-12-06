@@ -1,0 +1,53 @@
+/* Certificate verification: deliberately scoped to the standalone page. */
+.verification-page { min-height: 100vh; display: flex; flex-direction: column; }
+.verification-page [hidden] { display: none !important; }
+.verification-header { background: var(--white); border-bottom: 1px solid var(--line); }
+.verification-header-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 84px; }
+.verification-brand { display: inline-flex; flex-direction: column; text-decoration: none; line-height: 1.1; font-weight: 700; font-size: 1.8rem; }
+.verification-brand > span > span { color: #087e7a; }
+.verification-brand small { font-size: .62rem; letter-spacing: .15em; margin-top: 5px; }
+.verification-languages { display: flex; gap: 6px; }
+.verification-languages a { padding: 6px 10px; text-decoration: none; border-radius: 8px; font-weight: 600; }
+.verification-languages a[aria-current] { background: rgba(36,195,190,.18); }
+.verification-main { width: min(800px, calc(100% - 40px)); flex: 1; padding: 60px 0 45px; }
+.verification-intro { margin-bottom: 30px; }
+.verification-intro h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 16px; }
+.verification-intro p:last-child { color: var(--muted); max-width: 65ch; }
+.verification-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-md); padding: clamp(18px, 4vw, 34px); box-shadow: var(--shadow-sm); }
+.verification-card h2 { font-family: var(--font-body); font-size: 1.25rem; letter-spacing: -.02em; margin-bottom: 15px; }
+.verification-card label { display: block; font-size: .9rem; font-weight: 600; margin-bottom: 7px; }
+.verification-form-row { display: flex; gap: 10px; align-items: stretch; }
+.verification-form-row input { min-width: 0; flex: 1; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 12px; color: var(--gray); background: var(--off-white); }
+.verification-form-row input:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.verification-hint { font-size: .85rem; color: var(--muted); margin: 10px 0 0; overflow-wrap: anywhere; }
+.verification-notice { padding: 14px 16px; border-radius: 12px; background: #f1f3f3; margin-top: 20px; overflow-wrap: anywhere; }
+.verification-notice[data-kind="error"] { color: #8d2727; background: #fdf0ef; }
+.verification-result { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 24px; }
+.verification-status { display: flex; align-items: center; gap: 14px; background: #ebf6e8; color: #245a35; border-radius: 14px; padding: 18px; }
+.verification-status h2 { color: inherit; margin: 0 0 4px; }
+.verification-status p { margin: 0; font-size: .9rem; }
+.verification-mark { flex: 0 0 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 1.45rem; color: #fff; background: #327443; font-weight: 700; }
+.verification-result[data-status="revoked"] .verification-status { background: #fdf0ef; color: #8d2727; }
+.verification-result[data-status="revoked"] .verification-mark { background: #8d2727; }
+.verification-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 26px 0; }
+.verification-details div { min-width: 0; }
+.verification-wide { grid-column: 1 / -1; }
+.verification-details dt { color: var(--muted); font-size: .84rem; }
+.verification-details dd { margin: 3px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.verification-details #recipient { font-size: 1.55rem; }
+.verification-disclaimer { border-top: 1px solid var(--line); padding-top: 16px; color: var(--muted); font-size: .85rem; }
+.verification-help { margin-top: 22px; text-align: center; font-size: .9rem; }
+.verification-help a { font-weight: 600; text-underline-offset: 3px; }
+.verification-footer { padding: 22px 0; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: .85rem; }
+@media (max-width: 560px) {
+  .verification-main { padding-top: 35px; }
+  .verification-form-row { flex-direction: column; }
+  .verification-details { grid-template-columns: 1fr; gap: 14px; }
+  .verification-card .button { width: 100%; }
+}
+
+.verification-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+#public-pdf { margin: 0 0 20px; }
+#pdf-status:empty { display: none; }
+#pdf-status[data-error="true"] { color: #8d2727; }
+.verification-actions button:disabled { opacity: .65; cursor: wait; }

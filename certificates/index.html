@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#374049">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>BioPortal | Verificación de certificados</title>
+  <link rel="icon" href="../images/Favicon Original.ico">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/certificates.css">
+  <script src="../assets/js/certificates.js" defer></script>
+</head>
+<body class="verification-page">
+  <a class="skip-link" href="#main-content" data-i18n="skip">Ir al contenido</a>
+  <header class="verification-header">
+    <div class="shell verification-header-inner">
+      <a class="verification-brand" id="home" href="../index.html" aria-label="BioPortal">
+        <span>Bio<span>Portal</span></span>
+        <small>SCIENCE &amp; EDUCATION</small>
+      </a>
+      <nav class="verification-languages" aria-label="Language">
+        <a id="lang-es" href="?lang=es" lang="es">ES</a>
+        <a id="lang-en" href="?lang=en" lang="en">EN</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell verification-main" id="main-content">
+    <div class="verification-intro">
+      <p class="eyebrow" data-i18n="eyebrow">Registro de formación · BioPortal</p>
+      <h1 data-i18n="heading">Verificación de certificados</h1>
+      <p data-i18n="intro">Consulta la autenticidad de un certificado emitido por BioPortal mediante su código de verificación o el enlace de su código QR.</p>
+    </div>
+    <section class="verification-card" aria-labelledby="lookup-title">
+      <h2 id="lookup-title" data-i18n="lookup">Consultar certificado</h2>
+      <form id="verify-form" novalidate>
+        <label for="verification-code" data-i18n="label">Código o enlace de verificación</label>
+        <div class="verification-form-row">
+          <input id="verification-code" name="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2048" required placeholder="ej. a1b2c3…">
+          <button class="button button-primary" type="submit" data-i18n="verify">Verificar</button>
+        </div>
+        <p class="verification-hint" data-i18n="hint">También puedes escanear el QR del documento con la cámara de tu teléfono.</p>
+      </form>
+      <div id="notice" class="verification-notice" role="status" aria-live="polite" hidden></div>
+      <article id="result" class="verification-result" hidden aria-labelledby="result-title">
+        <div class="verification-status">
+          <span class="verification-mark" id="status-mark" aria-hidden="true">✓</span>
+          <div>
+            <h2 id="result-title"></h2>
+            <p id="result-message"></p>
+          </div>
+        </div>
+        <dl class="verification-details">
+          <div class="verification-wide"><dt data-i18n="recipient">Participante</dt><dd id="recipient"></dd></div>
+          <div class="verification-wide"><dt data-i18n="program">Programa de formación</dt><dd id="program"></dd></div>
+          <div><dt data-i18n="date">Fecha de expedición</dt><dd id="issue-date"></dd></div>
+          <div><dt data-i18n="hours">Intensidad horaria</dt><dd id="hours"></dd></div>
+          <div><dt data-i18n="number">Número de certificado</dt><dd id="number"></dd></div>
+          <div><dt data-i18n="issuer">Emisor</dt><dd>BioPortal</dd></div>
+        </dl>
+        <p class="verification-disclaimer" data-i18n="disclaimer">Compara estos datos con el documento presentado. Esta consulta verifica el registro de emisión de BioPortal, no una acreditación externa.</p>
+        <div id="public-pdf" hidden>
+          <div class="verification-actions">
+            <button id="view-pdf" class="button button-primary" type="button" data-i18n="viewPDF">Ver certificado (PDF)</button>
+            <button id="download-pdf" class="button button-secondary" type="button" data-i18n="downloadPDF">Descargar PDF</button>
+          </div>
+          <p class="verification-hint" data-i18n="publicPDFHint">La copia pública no incluye el número de documento de identidad.</p>
+          <p id="pdf-status" role="status" class="verification-hint" aria-live="polite"></p>
+        </div>
+        <button id="copy-link" class="button button-secondary" type="button" data-i18n="copy">Copiar enlace de verificación</button>
+        <p id="copy-status" role="status" class="verification-hint"></p>
+      </article>
+      <noscript>Activa JavaScript para verificar certificados. / Enable JavaScript to verify certificates.</noscript>
+    </section>
+    <p class="verification-help"><span data-i18n="help">¿Necesitas ayuda?</span> <a id="contact" href="../index.html#contact" data-i18n="contact">Contactar a BioPortal</a></p>
+  </main>
+  <footer class="verification-footer"><div class="shell">BioPortal · <span data-i18n="footer">Registro de certificados</span></div></footer>
+</body>
+</html>

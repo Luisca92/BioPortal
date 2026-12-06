@@ -1,0 +1,65 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function admin() {
+      return request.auth != null && request.auth.uid == '26PvBNmfcvXMhuUbGfy2YgkdF4q1';
+    }
+    function publicFields(d) {
+      return d.keys().hasOnly(['schema','number','recipient','program','issuedOn','hours','status'])
+        && d.keys().hasAll(['schema','number','recipient','program','issuedOn','hours','status'])
+        && d.schema == 1 && d.number is string && d.number.matches('BP-[0-9]{4}-[0-9]{3,}')
+        && d.recipient is string && d.recipient.size() > 0 && d.recipient.size() <= 160
+        && d.program is string && d.program.size() > 0 && d.program.size() <= 220
+        && d.issuedOn is string && d.issuedOn.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && d.hours is number && d.hours > 0 && d.hours <= 10000
+        && d.status in ['valid','revoked'];
+    }
+    function samePublic(p, d) {
+      return p.number == d.number && p.recipient == d.recipient
+        && p.program == d.program && p.issuedOn == d.issuedOn
+        && p.hours == d.hours && p.status == d.status;
+    }
+    function linkedPrivate(token, d) {
+      let p = getAfter(/databases/$(database)/documents/bpPrivate/$(d.number)).data;
+      return p.token == token && samePublic(p, d);
+    }
+    function linkedPublic(d) {
+      let p = getAfter(/databases/$(database)/documents/bpPublic/$(d.token)).data;
+      return publicFields(p) && samePublic(p, d);
+    }
+    function privateFields(d, number) {
+      return d.keys().hasOnly(['schema','number','recipient','program','issuedOn','hours','status','identity','token','revision'])
+        && d.number == number && number.matches('BP-[0-9]{4}-[0-9]{3,}')
+        && d.token is string && d.token.matches('[a-f0-9]{32}')
+        && d.identity is string && d.identity.size() <= 50
+        && d.revision is int && d.revision > 0;
+    }
+    match /bpPublic/{token} {
+      allow get: if token.matches('[a-f0-9]{32}');
+      allow list: if admin();
+      allow create: if admin() && token.matches('[a-f0-9]{32}') && publicFields(request.resource.data) && linkedPrivate(token, request.resource.data);
+      allow update: if admin() && publicFields(request.resource.data) && request.resource.data.number == resource.data.number && linkedPrivate(token, request.resource.data);
+      allow delete: if false;
+    }
+    match /bpPrivate/{number} {
+      allow read: if admin();
+      allow create: if admin() && privateFields(request.resource.data, number) && request.resource.data.revision == 1 && linkedPublic(request.resource.data);
+      allow update: if admin() && privateFields(request.resource.data, number)
+        && request.resource.data.token == resource.data.token
+        && request.resource.data.revision == resource.data.revision + 1
+        && (resource.data.status != 'revoked' || request.resource.data.status == 'revoked')
+        && linkedPublic(request.resource.data);
+      allow delete: if false;
+    }
+    match /bpCounters/{year} {
+      allow read: if admin();
+      allow create: if admin() && request.resource.data.last is int && request.resource.data.last >= 0;
+      allow update: if admin() && request.resource.data.last is int && request.resource.data.last >= resource.data.last;
+      allow delete: if false;
+    }
+    match /bpSettings/{id} {
+      allow read, create, update: if admin();
+      allow delete: if false;
+    }
+  }
+}
