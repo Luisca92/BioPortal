@@ -129,18 +129,16 @@ export async function buildPDF(record, deps = {}) {
   }).format(record.hours);
   line("Con una intensidad horaria de " + hours + " horas", 175, 15);
   line("Expedido el " + formatted, 155, 15);
-  if (!deps.publicCopy) {
-    const signature = await doc.embedPng(await getAsset("signature.png"));
-    const scale = Math.min(180 / signature.width, 48 / signature.height);
-    const width = signature.width * scale,
-      height = signature.height * scale;
-    page.drawImage(signature, {
-      x: 396 - width / 2,
-      y: 107 + (46 - height) / 2,
-      width,
-      height,
-    });
-  }
+  const signature = await doc.embedPng(await getAsset("signature.png"));
+  const scale = Math.min(180 / signature.width, 48 / signature.height);
+  const width = signature.width * scale,
+    height = signature.height * scale;
+  page.drawImage(signature, {
+    x: 396 - width / 2,
+    y: 107 + (46 - height) / 2,
+    width,
+    height,
+  });
   page.drawLine({
     start: { x: 260, y: 107 },
     end: { x: 532, y: 107 },
