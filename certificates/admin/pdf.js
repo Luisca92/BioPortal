@@ -127,7 +127,7 @@ export async function buildPDF(record, deps = {}) {
   const hours = new Intl.NumberFormat("es-CO", {
     maximumFractionDigits: 8,
   }).format(record.hours);
-  line("Con una intensidad horaria de " + hours + " horas", 175, 15);
+  line("Con una intensidad horaria de " + hours + " horas", 190, 15);
   line("Expedido el " + formatted, 155, 15);
   const signature = await doc.embedPng(await getAsset("signature.png"));
   const scale = Math.min(180 / signature.width, 48 / signature.height);
