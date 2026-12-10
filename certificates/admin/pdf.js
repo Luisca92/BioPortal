@@ -58,6 +58,12 @@ export async function buildPDF(record, deps = {}) {
   const hours=new Intl.NumberFormat('es-CO',{maximumFractionDigits:8}).format(record.hours);
   line('Con una intensidad horaria de '+hours+' horas',175,15);
   line('Expedido el '+formatted,155,15);
+  if(deps.signature && !deps.publicCopy){
+    const signature=await doc.embedPng(deps.signature);
+    const scale=Math.min(180/signature.width,42/signature.height);
+    const width=signature.width*scale,height=signature.height*scale;
+    page.drawImage(signature,{x:396-width/2,y:107+(46-height)/2,width,height});
+  }
   page.drawLine({start:{x:260,y:107},end:{x:532,y:107},thickness:1.15,color:black});
   line('Luis Carlos Beltrán Lacouture',85,15,bold);
   line('Biólogo, PhD | Fundador y director de BioPortal',70,11.5,bold);
@@ -71,8 +77,8 @@ export async function buildPDF(record, deps = {}) {
   line(record.number,58,11,bold,charcoal,675,125);
   return doc.save();
 }
-export async function downloadPDF(record){
-  const bytes=await buildPDF(record);
+export async function downloadPDF(record,deps={}){
+  const bytes=await buildPDF(record,deps);
   const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
   const link=document.createElement('a');link.href=url;link.download=record.number+'.pdf';
   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);

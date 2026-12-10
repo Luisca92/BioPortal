@@ -14,6 +14,31 @@ function validate(r){
 }
 let f,db,auth,session,records=[],editing=null,busy=false,previewRequest=0;
 function message(s='',error=false){$('message').textContent=s;$('message').classList.toggle('error',error);}
+function signatureKey(){return 'bioportal.certificateSignature.'+session.currentUser.uid;}
+function storedSignature(){return localStorage.getItem(signatureKey())||'';}
+function signatureStatus(){
+  const saved=Boolean(storedSignature());
+  $('signatureStatus').textContent=saved?'Firma guardada en este navegador. Se incluirá automáticamente en los certificados privados.':'Selecciona tu firma antes de emitir o descargar un certificado.';
+  $('removeSignature').hidden=!saved;
+}
+function requiredSignature(){
+  const signature=storedSignature();
+  if(!signature)throw new Error('Selecciona tu firma antes de emitir o descargar un certificado.');
+  return signature;
+}
+async function saveSignature(file){
+  if(!file)return;
+  if(!['image/png','image/webp'].includes(file.type)||file.size>5*1024*1024)throw new Error('Selecciona una firma PNG o WebP de hasta 5 MB.');
+  const bitmap=await createImageBitmap(file);
+  try{
+    const factor=Math.min(1,1000/bitmap.width,400/bitmap.height);
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(bitmap.width*factor));canvas.height=Math.max(1,Math.round(bitmap.height*factor));
+    canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);
+    localStorage.setItem(signatureKey(),canvas.toDataURL('image/png'));
+  }finally{bitmap.close();}
+  signatureStatus();message('Firma guardada.');
+}
 function doc(collection,id){return f.doc(db,collection,id);}
 function buttons(disabled){document.querySelectorAll('button').forEach(b=>b.disabled=disabled);}
 async function task(fn){
@@ -48,7 +73,7 @@ function render(){
       $('formHeading').textContent='Editar '+r.number;$('save').textContent=r.status==='revoked'?'Guardar cambios':'Guardar y descargar PDF';$('recipient').focus();
     });
     if(r.status==='valid'){
-      action('PDF',async()=>{if(!r.identity)throw new Error('Añade el documento de identidad antes de descargar.');await downloadPDF(r);});
+      action('PDF',async()=>{if(!r.identity)throw new Error('Añade el documento de identidad antes de descargar.');await downloadPDF(r,{signature:requiredSignature()});});
       action('Revocar',async()=>{
         if(!confirm('¿Revocar '+r.number+'? El enlace seguirá funcionando, pero aparecerá como revocado.'))return;
         await update(r,{...r,status:'revoked'});await refresh();await reset();message('Certificado revocado.');
@@ -105,7 +130,7 @@ async function initialize(){
 async function showRegistry(){
   const settings=await f.getDocFromServer(doc('bpSettings','registry'));
   $('migration').hidden=settings.exists();$('workspace').hidden=!settings.exists();
-  if(settings.exists()){await refresh();await reset();}
+  if(settings.exists()){signatureStatus();await refresh();await reset();}
 }
 async function boot(){
   try{
@@ -115,18 +140,21 @@ async function boot(){
     $('import').onclick=()=>task(initialize);
     $('search').oninput=render;$('date').onchange=()=>task(nextID);
     $('newCertificate').onclick=()=>task(reset);
+    $('signatureFile').onchange=()=>{const file=$('signatureFile').files[0];$('signatureFile').value='';task(()=>saveSignature(file));};
+    $('removeSignature').onclick=()=>task(async()=>{localStorage.removeItem(signatureKey());signatureStatus();message('Firma eliminada de este navegador.');});
     $('certificateForm').onsubmit=e=>{e.preventDefault();task(async()=>{
       const values={recipient:$('recipient').value.trim(),identity:$('identity').value.trim(),program:$('program').value.trim(),issuedOn:$('date').value,hours:Number($('hours').value)};
       validate(values);if(!values.identity||!$('consent').checked)throw new Error('Completa el documento y confirma la autorización.');
+      const signature=editing?.status==='revoked'?null:requiredSignature();
       const r=editing?await update(editing,{...values,status:editing.status}):await issue(values);
       message('Guardado: '+r.number+'.');await refresh();await reset();
       if(r.status==='valid'){
-        try{await downloadPDF(r);}catch(e){message(r.number+' se guardó correctamente. Descarga pendiente: '+e.message,true);}
+        try{await downloadPDF(r,{signature});}catch(e){message(r.number+' se guardó correctamente. Descarga pendiente: '+e.message,true);}
       }
     });};
     auth.onAuthStateChanged(session,async user=>{
       $('login').hidden=!!user;$('dashboard').hidden=true;$('workspace').hidden=true;$('migration').hidden=true;
-      records=[];editing=null;$('records').replaceChildren();$('certificateForm').reset();
+      records=[];editing=null;$('records').replaceChildren();$('certificateForm').reset();$('signatureFile').value='';$('signatureStatus').textContent='';
       if(!user)return;
       try{await showRegistry();$('account').textContent=user.email||'Administrador';$('dashboard').hidden=false;}
       catch(e){await auth.signOut(session);message('Acceso denegado o configuración incompleta: '+e.message,true);}
