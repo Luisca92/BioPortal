@@ -7,7 +7,7 @@
     es: {
       title: "Verificación de certificados", skip: "Ir al contenido", eyebrow: "Registro de formación · BioPortal",
       heading: "Verificación de certificados", intro: "Consulta la autenticidad de un certificado emitido por BioPortal mediante su código de verificación o el enlace de su código QR.",
-      lookup: "Consultar certificado", label: "Código o enlace de verificación", verify: "Verificar",
+      lookup: "Consultar certificado", label: "Número de certificado o enlace de verificación", verify: "Verificar",
       hint: "También puedes escanear el QR del documento con la cámara de tu teléfono.", recipient: "Participante",
       program: "Programa de formación", date: "Fecha de expedición", hours: "Intensidad horaria", number: "Número de certificado",
       issuer: "Emisor", disclaimer: "Compara estos datos con el documento presentado. Esta consulta verifica el registro de emisión de BioPortal, no una acreditación externa.",
@@ -26,7 +26,7 @@
     en: {
       title: "Certificate verification", skip: "Skip to content", eyebrow: "Training registry · BioPortal",
       heading: "Certificate verification", intro: "Check the authenticity of a BioPortal certificate using its verification code or QR code link.",
-      lookup: "Check certificate", label: "Verification code or link", verify: "Verify",
+      lookup: "Check certificate", label: "Certificate number or verification link", verify: "Verify",
       hint: "You can also scan the document’s QR code using your phone camera.", recipient: "Participant",
       program: "Training programme", date: "Issue date", hours: "Training hours", number: "Certificate number",
       issuer: "Issuer", disclaimer: "Compare these details with the presented document. This page confirms BioPortal’s issuance record, not external accreditation.",
@@ -51,9 +51,10 @@
   $("contact").href = lang === "es" ? "../contacto.html" : "../contact_en.html";
   $("workshop-back").href = lang === "es" ? "../taller.html#certificados" : "../workshop_en.html#certificados";
   $("workshop-back").textContent = lang === "es" ? "‹ Volver al taller" : "‹ Back to workshop";
-  $("verification-code").placeholder = lang === "es" ? "Código o enlace del QR" : "QR code or link";
+  $("verification-code").placeholder = lang === "es" ? "Número de certificado o enlace del QR" : "Certificate number or QR link";
   $("lang-" + lang).setAttribute("aria-current", "page");
   const tokenPattern = /^[a-f0-9]{32}$/;
+  const numberPattern = /^BP-\d{4}-\d{3,}$/;
   let currentRequest = 0;
   let currentRecord = null;
   let pdfLibraries;
@@ -85,7 +86,14 @@
     if (configured) {
       const { connect } = await import("../../certificates/firebase.js");
       const { f, db } = await connect();
-      const snapshot = await f.getDocFromServer(f.doc(db, "bpPublic", code));
+      let token = code;
+      if (numberPattern.test(code)) {
+        const index = await f.getDocFromServer(f.doc(db, "bpNumberIndex", code));
+        if (!index.exists()) return null;
+        token = index.data().token;
+        if (!tokenPattern.test(token)) throw new Error("Invalid certificate index");
+      }
+      const snapshot = await f.getDocFromServer(f.doc(db, "bpPublic", token));
       if (snapshot.exists()) return snapshot.data();
       // With Firebase active, it is the only authoritative registry.
       return null;
@@ -149,6 +157,7 @@
     if (token.startsWith("https://") || token.startsWith("http://")) {
       try { token = new URL(token).searchParams.get("code") || ""; } catch { return ""; }
     }
+    if (numberPattern.test(token.toUpperCase())) return token.toUpperCase();
     token = token.toLowerCase();
     return tokenPattern.test(token) ? token : "";
   };

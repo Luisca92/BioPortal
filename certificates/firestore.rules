@@ -41,6 +41,17 @@ service cloud.firestore {
       allow update: if admin() && publicFields(request.resource.data) && request.resource.data.number == resource.data.number && linkedPrivate(token, request.resource.data);
       allow delete: if false;
     }
+    match /bpNumberIndex/{number} {
+      allow get: if number.matches('BP-[0-9]{4}-[0-9]{3,}');
+      allow list: if admin();
+      allow create, update: if admin()
+        && number.matches('BP-[0-9]{4}-[0-9]{3,}')
+        && request.resource.data.keys().hasOnly(['token'])
+        && request.resource.data.token is string
+        && request.resource.data.token.matches('[a-f0-9]{32}')
+        && getAfter(/databases/$(database)/documents/bpPrivate/$(number)).data.token == request.resource.data.token;
+      allow delete: if false;
+    }
     match /bpPrivate/{number} {
       allow read: if admin();
       allow create: if admin() && privateFields(request.resource.data, number) && request.resource.data.revision == 1 && linkedPublic(request.resource.data);

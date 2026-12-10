@@ -148,7 +148,7 @@ export async function buildPDF(record, deps = {}) {
   line("Luis Carlos Beltrán Lacouture", 85, 15, bold);
   line("Biólogo, PhD | Fundador y director de BioPortal", 70, 11.5, bold);
   const qr = qrFactory(0, "M");
-  qr.addData(verificationURL(record.token));
+  qr.addData(verificationURL(record.number));
   qr.make();
   const n = qr.getModuleCount(),
     size = 76,

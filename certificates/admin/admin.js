@@ -34,7 +34,14 @@ async function reset(){
 }
 async function refresh(){
   const q=await f.getDocsFromServer(f.collection(db,'bpPrivate'));
-  records=q.docs.map(d=>d.data()).sort((a,b)=>b.number.localeCompare(a.number,undefined,{numeric:true}));render();
+  records=q.docs.map(d=>d.data()).sort((a,b)=>b.number.localeCompare(a.number,undefined,{numeric:true}));
+  // Populate the public number index for previously issued certificates.
+  for(let i=0;i<records.length;i+=10){
+    const batch=f.writeBatch(db);
+    for(const r of records.slice(i,i+10))batch.set(doc('bpNumberIndex',r.number),{token:r.token});
+    await batch.commit();
+  }
+  render();
 }
 function render(){
   const container=$('records');container.replaceChildren();const query=$('search').value.trim().toLowerCase();
@@ -54,7 +61,7 @@ function render(){
         await update(r,{...r,status:'revoked'});await refresh();await reset();message('Certificado revocado.');
       });
     }
-    action('Copiar enlace',async()=>{await navigator.clipboard.writeText(verificationURL(r.token));message('Enlace copiado.');});
+    action('Copiar enlace',async()=>{await navigator.clipboard.writeText(verificationURL(r.number));message('Enlace copiado.');});
     container.append(item);
   }
   if(!container.children.length)container.textContent='No hay registros.';
@@ -67,7 +74,7 @@ async function issue(values){
     const number=idFor(year,n),priv=doc('bpPrivate',number),pub=doc('bpPublic',code);
     if((await tx.get(priv)).exists()||(await tx.get(pub)).exists())throw new Error('Conflicto en el registro. Revisa la numeración antes de continuar.');
     const r={...values,number,token:code,status:'valid',revision:1};
-    tx.set(counter,{last:n});tx.set(priv,r);tx.set(pub,publicRecord(r));return r;
+    tx.set(counter,{last:n});tx.set(priv,r);tx.set(pub,publicRecord(r));tx.set(doc('bpNumberIndex',number),{token:code});return r;
   });
 }
 async function update(original,values){
@@ -76,7 +83,7 @@ async function update(original,values){
     if(!snap.exists()||snap.data().revision!==original.revision)throw new Error('El registro cambió en otra sesión. Actualiza la página antes de editarlo.');
     const r={...values,number:original.number,token:original.token,revision:original.revision+1};
     if(r.issuedOn.slice(0,4)!==original.number.slice(3,7))throw new Error('El año de expedición debe coincidir con el número original.');
-    tx.set(priv,r);tx.set(doc('bpPublic',r.token),publicRecord(r));return r;
+    tx.set(priv,r);tx.set(doc('bpPublic',r.token),publicRecord(r));tx.set(doc('bpNumberIndex',r.number),{token:r.token});return r;
   });
 }
 async function initialize(){
